@@ -1,9 +1,22 @@
 
-// ========================================
 // MICONTROL - CONTROL DE FINANZAS
-// ========================================
 
 // Obtener los elementos HTML
+
+// AUTENTICACIÓN DE DEMOSTRACIÓN
+
+const loginScreen = document.getElementById("login-screen");
+const appContainer = document.querySelector(".app-container");
+const loginForm = document.getElementById("login-form");
+const loginUsername = document.getElementById("login-username");
+const loginPassword = document.getElementById("login-password");
+const loginError = document.getElementById("login-error");
+const logoutButton = document.getElementById("logout-button");
+
+// Credenciales destinadas exclusivamente a las pruebas
+const DEMO_USERNAME = "admin";
+const DEMO_PASSWORD = "Admin123*";
+
 const form = document.getElementById("transaction-form");
 const descriptionInput = document.getElementById("description");
 const amountInput = document.getElementById("amount");
@@ -517,8 +530,57 @@ document.getElementById("export-csv").addEventListener(
     exportTransactionsCSV
 );
 
+
+// CONTROL DE ACCESO - LOGIN
+
+// Comprobar si existe una sesión activa
+function checkLogin() {
+    const isAuthenticated =
+        sessionStorage.getItem("micontrol_authenticated") === "true";
+
+    loginScreen.classList.toggle("hidden", isAuthenticated);
+    appContainer.classList.toggle("hidden", !isAuthenticated);
+}
+
+// Cerrar sesión
+logoutButton.addEventListener("click", function() {
+    sessionStorage.removeItem("micontrol_authenticated");
+    loginForm.reset();
+    loginError.classList.add("hidden");
+    checkLogin();
+}); 
+
+// Procesar inicio de sesión
+loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const username = loginUsername.value.trim();
+    const password = loginPassword.value;
+
+    if (
+        username === DEMO_USERNAME &&
+        password === DEMO_PASSWORD
+    ) {
+        sessionStorage.setItem("micontrol_authenticated", "true");
+        loginError.classList.add("hidden");
+        loginForm.reset();
+
+        checkLogin();
+    } else {
+        loginError.textContent = "Usuario o contraseña incorrectos.";
+        loginError.classList.remove("hidden");
+        loginPassword.value = "";
+        loginPassword.focus();
+    }
+});
+
+// Inicializar el estado de acceso
+checkLogin();
+
+
 // Inicializar aplicación
 updateCategoryOptions();
 updateCategoryFilter();
 updateSummary();
 renderTransactions();
+

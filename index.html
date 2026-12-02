@@ -9,6 +9,57 @@
 </head>
 <body>
 
+
+    <!-- PANTALLA DE INICIO DE SESIÓN -->
+    <section id="login-screen" class="login-screen">
+        <div class="login-card">
+
+            <div class="login-brand">
+                <div class="brand-icon">M</div>
+                <h1>MiControl</h1>
+                <p>Organiza tu dinero, organiza tu vida.</p>
+            </div>
+
+            <h2>Bienvenida o Bienvenido</h2>
+            <p class="login-description">
+                Inicia sesión para acceder a tus finanzas personales.
+            </p>
+
+            <form id="login-form">
+
+                <label for="login-username">Usuario</label>
+                <input
+                    type="text"
+                    id="login-username"
+                    placeholder="Ingresa tu usuario"
+                    required
+                >
+
+                <label for="login-password">Contraseña</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Ingresa tu contraseña"
+                    required
+                >
+
+                <p id="login-error" class="login-error hidden">
+                    Usuario o contraseña incorrectos.
+                </p>
+
+                <button type="submit" id="login-button">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <p class="login-footer">
+                MiControl © 2026 - Acceso al sistema
+            </p>
+
+        </div>
+    </section>
+
     <div class="app-container">
 
         <header class="header">
@@ -19,7 +70,13 @@
                     <p>Organiza tu dinero, organiza tu vida.</p>
                 </div>
             </div>
-            <span class="status">● Tus datos están en este dispositivo</span>
+
+<div class="header-actions">
+    <span class="status">● Tus datos están en este dispositivo</span>
+    <button type="button" id="logout-button" class="logout-button">
+        Cerrar sesión
+    </button>
+</div>
         </header>
 
         <main>
