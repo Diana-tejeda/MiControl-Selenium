@@ -1,97 +1,97 @@
-# 💚 MiControl – Control de Finanzas Personales
+# MiControl - Pruebas Automatizadas con Selenium
 
-Aplicación web para administrar ingresos y gastos personales de manera sencilla, organizada y práctica. Permite registrar movimientos, clasificarlos por categorías, consultar un resumen financiero y exportar el historial a CSV.
+## 1. Descripción del proyecto
 
-## 📌 Descripción
+MiControl es una aplicación web para la gestión de finanzas personales. Permite registrar, consultar, editar y eliminar ingresos y gastos, facilitando el control de los movimientos financieros.
 
-MiControl es un proyecto desarrollado como parte de la asignatura **Programación III**. Su objetivo es facilitar el seguimiento de las finanzas personales mediante una interfaz intuitiva y funcionalidades para gestionar los movimientos económicos.
+Esta versión incorpora un módulo de autenticación de demostración y pruebas automatizadas utilizando Selenium WebDriver.
 
-La aplicación utiliza `localStorage` para guardar los registros en el navegador, por lo que no necesita una base de datos externa.
+## 2. Tecnologías utilizadas
 
-## ✨ Funcionalidades
+- HTML5
+- CSS3
+- JavaScript
+- Node.js
+- Selenium WebDriver
+- Mocha
+- Mochawesome
 
-- **Registro de movimientos:** agregar ingresos y gastos.
-- **Edición y eliminación:** modificar o eliminar movimientos registrados.
-- **Categorías dinámicas:** mostrar categorías según el tipo de movimiento.
-- **Validaciones:** comprobar los datos antes de guardar.
-- **Filtro por categoría:** consultar movimientos de una categoría específica.
-- **Resumen financiero:** visualizar ingresos, gastos y balance.
-- **Tasa de ahorro:** calcular el porcentaje de ahorro respecto a los ingresos.
-- **Exportación CSV:** descargar los movimientos registrados para consultarlos en hojas de cálculo.
-- **Almacenamiento local:** conservar los registros mediante `localStorage`.
+## 3. Requisitos previos
 
-## 🛠️ Tecnologías utilizadas
+- Node.js instalado.
+- Google Chrome instalado.
+- Git para clonar el repositorio.
 
-| Tecnología | Uso |
-|---|---|
-| HTML5 | Estructura de la aplicación |
-| CSS3 | Diseño y estilos |
-| JavaScript | Funcionalidad y lógica |
-| localStorage | Almacenamiento local |
-| Git | Control de versiones |
-| GitHub | Repositorio y colaboración mediante Pull Requests |
+## 4. Instalación del proyecto
 
-## 📁 Estructura del proyecto
+Clonar el repositorio:
 
-```text
-MiControl/
-├── index.html
-├── styles.css
-├── app.js
-├── README.md
-├── .gitignore
-└── LICENSE
+```bash
+git clone https://github.com/Diana-tejeda/MiControl-Selenium.git
 ```
 
-## 🚀 Cómo ejecutar el proyecto
+Entrar en la carpeta:
 
-1. Clonar el repositorio:
+```bash
+cd MiControl-Selenium
+```
 
-   ```bash
-   git clone https://github.com/Diana-tejeda/MiControl.git
-   ```
+Instalar las dependencias:
 
-2. Entrar en la carpeta:
+```bash
+npm install
+```
 
-   ```bash
-   cd MiControl
-   ```
+## 5. Ejecución de la aplicación
 
-3. Abrir el archivo `index.html` en un navegador web.
+Abrir el archivo `index.html` con Google Chrome.
 
-También puedes abrir la carpeta del proyecto con Visual Studio Code y ejecutar `index.html` utilizando una extensión como Live Server.
+### Credenciales de demostración
 
-## 🌿 Organización del trabajo con Git Flow
+- **Usuario:** admin
+- **Contraseña:** Admin123*
 
-Para organizar el desarrollo se utilizaron las siguientes ramas principales:
+Nota: las credenciales se utilizan exclusivamente para demostración y pruebas académicas. La autenticación implementada no está diseñada para producción.
 
-- `main`: versión principal del proyecto.
-- `dev`: rama de integración del desarrollo.
-- `qa`: rama de integración y revisión.
-- `feature/transaction-form`: categorías dinámicas.
-- `feature/transaction-validation`: validaciones del formulario.
-- `feature/category-filter`: filtro por categoría.
-- `feature/dashboard-summary`: indicador de tasa de ahorro.
-- `feature/transaction-export`: exportación de movimientos a CSV.
+## 6. Ejecución de las pruebas automatizadas
 
-Se realizaron **15 Pull Requests**, distribuidos en tres solicitudes por cada una de las cinco ramas de funcionalidades, con destinos `dev`, `qa` y `main`.
+Para ejecutar todas las pruebas:
 
-## ⚠️ Consideraciones
+```bash
+npx mocha "tests/*.test.js"
+```
 
-- Los movimientos se almacenan localmente en el navegador.
-- Los datos no se sincronizan automáticamente entre dispositivos.
-- Si se elimina el almacenamiento del navegador, los registros podrían perderse.
-- No se requiere conexión a una base de datos externa.
+Para generar el reporte HTML:
 
-## 👩‍💻 Autora
+```bash
+npx mocha "tests/*.test.js" --reporter mochawesome --reporter-options reportDir=reports,reportFilename=final-report,html=true,json=false
+```
 
-**Diana Tejeda**  
-Proyecto académico – Programación III.
+## 7. Escenarios de prueba implementados
 
-## 📄 Licencia
+Se desarrollaron 8 pruebas automatizadas:
 
-Este proyecto utiliza la licencia MIT. Consulta el archivo [LICENSE](LICENSE) para conocer sus condiciones.
+1. Rechazar credenciales incorrectas.
+2. Permitir el acceso con credenciales correctas.
+3. Cerrar sesión y regresar al inicio de sesión.
+4. Registrar un ingreso correctamente.
+5. Buscar un movimiento por descripción.
+6. Editar un movimiento existente.
+7. Eliminar un movimiento con confirmación.
+8. Rechazar movimientos con fecha futura.
 
-## 🔗 Repositorio
+## 8. Evidencias de las pruebas
 
-[MiControl en GitHub](https://github.com/Diana-tejeda/MiControl)
+El proyecto contiene:
+
+- **Reporte HTML:** `reports/final-report.html`
+- **Capturas de pantalla:** carpeta `screenshots/`
+- **Pruebas automatizadas:** carpeta `tests/`
+
+Las capturas se generan automáticamente durante la ejecución de los escenarios de prueba.
+
+## 9. Autora
+
+**Diana Tejeda Zapata**
+
+Proyecto académico de pruebas automatizadas de software.
