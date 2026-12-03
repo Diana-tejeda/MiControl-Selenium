@@ -1,0 +1,29 @@
+{
+  "name": "micontrol-selenium",
+  "version": "1.0.0",
+  "description": "Aplicación web para administrar ingresos y gastos personales de manera sencilla, organizada y práctica. Permite registrar movimientos, clasificarlos por categorías, consultar un resumen financiero y exportar el historial a CSV.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Diana-tejeda/MiControl-Selenium.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Diana-tejeda/MiControl-Selenium/issues"
+  },
+  "homepage": "https://github.com/Diana-tejeda/MiControl-Selenium#readme",
+  "dependencies": {
+    "selenium-webdriver": "^4.51.0"
+  },
+  "devDependencies": {
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3",
+    "mochawesome": "^8.1.1"
+  }
+}
